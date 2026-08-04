@@ -1,0 +1,14 @@
+Q5. Reduce Context Switching
+Increase the time quantum:
+// Old quantum
+time_quantum = 1;   // ms
+
+// Optimized quantum
+time_quantum = 5;   // ms
+Use asynchronous I/O to avoid blocking threads:
+start_async_io(request);
+
+while (!io_complete(request)) {
+    perform_other_work();
+}
+A larger quantum reduces unnecessary preemption, while asynchronous I/O reduces switches caused by frequent waiting and waking.
