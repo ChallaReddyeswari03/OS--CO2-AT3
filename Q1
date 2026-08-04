@@ -1,0 +1,19 @@
+// Process P1
+lock(R1);
+wait(100);
+lock(R2);
+
+critical_section();
+
+unlock(R2);
+unlock(R1);
+// Process P2
+lock(R1);          // Changed: acquire R1 first
+wait(100);
+lock(R2);
+
+critical_section();
+
+unlock(R2);
+unlock(R1);
+Both processes now follow R1 → R2, so circular wait cannot occur.
