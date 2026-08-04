@@ -1,0 +1,14 @@
+Q2. Improve CPU Utilization Using Asynchronous I/O
+while (true) {
+    if (io_request_needed) {
+        start_async_io();      // Do not block the process
+        continue_other_work(); // CPU can execute other ready tasks
+    }
+
+    perform_cpu_work();
+}
+Scheduler-side approach:
+if (current_process.state == WAITING) {
+    move_to_wait_queue(current_process);
+    schedule_next_ready_process();
+}
