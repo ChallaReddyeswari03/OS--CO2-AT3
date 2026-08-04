@@ -1,0 +1,17 @@
+Reduce Memory/Page-Fault Pressure
+Reuse heap memory instead of repeatedly allocating it:
+Buffer *buffer = allocate_buffer(SIZE);
+
+for (int i = 0; i < NUM_TASKS; i++) {
+    process_data(buffer);   // Reuse existing memory
+}
+
+free(buffer);
+Use a bounded thread pool rather than creating many threads:
+ThreadPool pool = create_thread_pool(8);
+
+for each task in task_list {
+    pool.submit(task);
+}
+
+pool.wait_until_complete();
