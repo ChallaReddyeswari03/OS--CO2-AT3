@@ -1,0 +1,13 @@
+Prevent Starvation Using Aging
+for each process in Q3 {
+    process.wait_time += 1;
+
+    if (process.wait_time > MAX_WAIT_TIME) {
+        move_process(process, Q2); // Increase priority
+    }
+}
+Alternative CPU-sharing logic:
+run_Q1_for(70_percent_CPU_time);
+run_Q2_for(20_percent_CPU_time);
+run_Q3_for(10_percent_CPU_time);
+This ensures Q3 processes such as P5 eventually receive CPU time.
